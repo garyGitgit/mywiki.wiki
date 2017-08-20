@@ -6,4 +6,4 @@
 
 # Tensorflow
 
-[1](https://github.com/garyGitgit/mywiki/wiki/%5BTensorflow%5D-1)
+[시작하기](https://github.com/garyGitgit/mywiki/wiki/%5BTensorflow%5D-1)
