@@ -54,6 +54,11 @@ while(std::cin >> value){
 
 * window 에서 EOF 는 ctrl+z, Max OS X 와 같은 Unix 시스템에서는 ctrl+d 가 EOF 를 나타낸다. 
 
-# 클래스 
+## 클래스 
+클래스를 구성하는 방법에 대해서는 자세하게 다루지 않고, 사용하는 방법에 대해서만 자세하게 다루고 있다.
 
+- member function 는 method 와 같은 말이다.
+
+
+<footer>마치면서... 이 책은 문제해결(bookstore problem) -> 개념설명 (어려운 부분은 숨기면서) 을 하는 식으로 기초적인 내용들을 overview 해줬다. </footer>
 
