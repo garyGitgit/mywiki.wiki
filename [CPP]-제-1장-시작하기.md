@@ -60,5 +60,9 @@ while(std::cin >> value){
 - member function 는 method 와 같은 말이다.
 
 
+
+
+***
+
 <footer>마치면서... 이 책은 문제해결(bookstore problem) -> 개념설명 (어려운 부분은 숨기면서) 을 하는 식으로 기초적인 내용들을 overview 해줬다. </footer>
 
