@@ -19,7 +19,7 @@ std::cout << (int)a << std::endl;
 1. counting 을 하는 상황일 떄는 unsigned 를 사용할 것 : count 를 하는데 음수 값이 나오는 것을 방지하기 위함. 
 2. 정수형 산술연산을 할 때, short 은 사용하지 말 것. short 이 담을 수 있는 수 보다 큰 값이 들어왔을 때 큰 음수 값이 발생하게 되면서 많은 버그들을 불러 올 수 있다. char 가 비슷한 이유에서 사용하지 말 것.
 3. 일반적인 32 bit 컴퓨터에서 int 와 long 은 같은 32 bit 를 가지고, 64bit 컴퓨터에서는 int 는 32 bit, long 은 64 bit를 사용한다. 이 때, 어느 데이터 타입을 쓸까 고민한다면, long 이 int 보다 연산비용이 더 많이 든다. 
-4. float 와 double 둘 중에 무엇을 쓸까 고민을 한다면, double 을 쓰는 것이 옳다. float 은 single precision 이고, double 은 double precision 인데, double precision 연상이 더 빠르다. 
+4. float 와 double 둘 중에 무엇을 쓸까 고민을 한다면, double 을 쓰는 것이 옳다. float 은 single precision 이고, double 은 double precision 인데, double precision 연산이 더 빠르다. 
 
 - 가끔 정수에 붙어있는 L, U, l, u 는 각각 long 과 unsigned 로 강제로 정의하기 위해서 사용이 된다. ex) 1L, 20UL
 - 실수는 기본이 double 인데, f, F 를 통해서 float 로 지정해줄 수 있고, e, E 를 통해서 소수점 아래 자리를 정의할 수 있다.
