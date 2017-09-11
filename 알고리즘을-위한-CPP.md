@@ -1,5 +1,5 @@
 ## endl 을 사용하지 말자
-endl 은 버퍼를 비우는 역할을 하기 때문에 단지 줄바꿈(newline)을 위해서 endl 을 사용하지는 말 것. 대신 `\n` 또는 `\n` 을 사용하자
+endl 은 버퍼를 비우는 역할을 하기 때문에 단지 줄바꿈(newline)을 위해서 endl 을 사용하지는 말 것. 대신 `"\n"` 또는 `'\n'` 을 사용하자
 ```cpp
 cout << "Hello world" << endl; (:x:)
 cout << "Hello world" << "\n"; (:o:)
