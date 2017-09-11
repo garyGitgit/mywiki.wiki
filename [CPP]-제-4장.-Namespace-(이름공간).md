@@ -54,4 +54,5 @@ int main(int argc, const char * argv[]) {
 }
 ```
 
-윤성우의 열혈강의 CPP 
+***
+열혈C++ 프로그래밍 (윤성우)
