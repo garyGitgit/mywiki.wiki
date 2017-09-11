@@ -5,9 +5,9 @@ cout << "Hello world" << endl; (:x:)
 cout << "Hello world" << "\n"; (:o:)
 ```
 
-`
+```
 The only difference is that std::endl flushes the output buffer, and '\n' doesn't. If you don't want the buffer flushed frequently, use '\n'. If you do (for example, if you want to get all the output, and the program is unstable), use std::endl.
-`
+```
 - 설명 참고 : https://github.com/garyGitgit/mywiki/wiki/_new
 
 ## vector 의 loop : 벡터를 for loop 처럼 사용하고 싶을 때.
