@@ -30,10 +30,10 @@ int main(int argc, const char * argv[]) {
 아래 예시의 경우, 둘 중 하나만 했을 때 발생하지 않았던 충돌문제가 발생하게 된다. 
 
 ```cpp
-    using namespace Number201; (❌)
-    using namespace Number202;
-    //202호 철수야!
-    cout << name << "야!";
+using namespace Number201; (❌)
+using namespace Number202;
+//202호 철수야!
+cout << name << "야!";
 ``` 
 - namespace 도 별칭을 만들어 줄 수 있다. 
 ```cpp
