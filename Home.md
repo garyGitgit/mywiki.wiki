@@ -4,7 +4,7 @@
 
 - [제 1장. 시작하기](https://github.com/garyGitgit/mywiki/wiki/%5BCPP%5D-제-1장-시작하기)
 - [제 2장. 변수와 기본 타입](https://github.com/garyGitgit/mywiki/wiki/%5BCPP%5D-제-2장-변수와-기본-타입)
-
+- [제 3장. C언어와 CPP] (https://github.com/garyGitgit/mywiki/wiki/%5BCPP%5D-제-3장.-C언어와-CPP)
 # Tensorflow
 
 [시작하기](https://github.com/garyGitgit/mywiki/wiki/%5BTensorflow%5D-1)
