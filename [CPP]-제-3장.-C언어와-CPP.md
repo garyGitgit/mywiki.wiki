@@ -65,11 +65,41 @@ int main(){
 
 ## 인라인(inline) 함수
 * 매크로 함수
-  - 속도가 빠르다.
-  - 복잡한 함수를 정의하는 것이 불편하다.
-* ❓ 매크로 함수가 빠른 이유? 
-* 인라인 함수 : 매크로 함수가 가지고 있는 장점을 채택하고, 단점은 해결했다. 
+  - ➕ 전처리기에 의해 처리되기 때문에 속도가 빠르다.
+  - ➕ 자료형에 의존적이지 않다. 
+  - ➖ 복잡한 함수를 정의하는 것이 불편하다.
+  - ➖ 디버깅이 어렵다. 
 
+* 인라인 함수 : 매크로 함수가 가지고 있는 장점을 채택(빠르다)하고, 단점(복잡한 함수 정의 어려움)은 해결했다. 
+  - 컴파일러에 의해서 처리된다 (하지만 빠르다?)
+  - ➖ 자료형에 의존성을 가진다 (함수처럼) -> 이것을 해결하는 것이 template 이라는 것
+예를 들어,
+```cpp
+#define SQUARE(x) ((x)*(x))
+```
+일 때, SQUARE(1) 이던지, SQUARE(1.5) 던지 상관없이 자료형이 보존이 된다. 하지만 
+```
+inline int SQUARE(int x){
+  return x*x;
+}
+```
+는 소수점을 버리게 되므로 자료형(double)이 손실된다. template 사용법은 다음과 같다.
+```cpp
+#include <iostream>
+using namespace std;
+//자료형을 단정짓지 못하는 template T
+template <typename T>
+//인라인 함수 선언 : 반환값도 T, 매개변수도 T
+inline T SQAURE(T x){
+    return x*x;
+}
+
+int main(int argc, const char * argv[]) {
+    cout << SQAURE(3);
+    cout << SQAURE(1.5);
+    return 0;
+}
+```
 
 
 ***
