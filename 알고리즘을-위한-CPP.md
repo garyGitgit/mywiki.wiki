@@ -32,9 +32,32 @@ int main(int argc, const char * argv[]) {
 - 코드 참고 : https://stackoverflow.com/questions/409348/iteration-over-stdvector-unsigned-vs-signed-index-variable
 - 코드 스타일 참고 : https://stackoverflow.com/questions/12702561/iterate-through-a-c-vector-using-a-for-loop
 
-## vector 로 2D 배열 선언하기 
+## vector 로 2D 배열
 ```cpp
 vector< vector<int> > matrix(N+1,vector<int>(N+1));
 ```
+2d vector 를 넘기는 방법은 여러가지가 있지만, reference(참조자) 라는 개념을 이용하여 구현했다. 
+```cpp
+//메인함수
+catchMaxflies(matrix, M);
+```
+
+```cpp
+//catchMaxflies 함수
+void catchMaxflies(vector<vector<int> > &matrix, int M){ }
+```
+
+## string 뒤에 char 추가하는 법
+```cpp
+str.push_back(str[i]);
+```
+
+## cout 으로 formatting (반올림) 하기
+```cpp
+cout.precision(2); //소수 셋째자리에서 반올림 (두번째 자리까지만 출력) 
+```
+- 참고 : http://repilria.tistory.com/243
+
+
 ***
-알고리즘은 기본이다
+알고리즘은 기본이다. 알고리즘은 생활이다. 
