@@ -32,5 +32,9 @@ int main(int argc, const char * argv[]) {
 - 코드 참고 : https://stackoverflow.com/questions/409348/iteration-over-stdvector-unsigned-vs-signed-index-variable
 - 코드 스타일 참고 : https://stackoverflow.com/questions/12702561/iterate-through-a-c-vector-using-a-for-loop
 
+## vector 로 2D 배열 선언하기 
+```cpp
+vector< vector<int> > matrix(N+1,vector<int>(N+1));
+```
 ***
 알고리즘은 기본이다
