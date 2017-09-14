@@ -29,8 +29,13 @@ int main(int argc, const char * argv[]) {
     return 0;
 }
 ```
+- 벡터에서 index 를 확인하고 싶을 때 
+```cpp
+int index = iterator - myvector.begin();
+```
 - 코드 참고 : https://stackoverflow.com/questions/409348/iteration-over-stdvector-unsigned-vs-signed-index-variable
 - 코드 스타일 참고 : https://stackoverflow.com/questions/12702561/iterate-through-a-c-vector-using-a-for-loop
+- 벡터 인덱스 참고 : http://www.cplusplus.com/forum/general/71342/ 
 
 ## vector 로 2D 배열
 ```cpp
