@@ -51,7 +51,10 @@ catchMaxflies(matrix, M);
 //catchMaxflies 함수
 void catchMaxflies(vector<vector<int> > &matrix, int M){ }
 ```
-
+- vector 에 초깃값 설정하기
+```cpp
+vector<bool> myVector(N ,false);
+```
 ## string 뒤에 char 추가하는 법
 ```cpp
 str.push_back(str[i]);
