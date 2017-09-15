@@ -63,6 +63,30 @@ cout.precision(2); //소수 셋째자리에서 반올림 (두번째 자리까지
 ```
 - 참고 : http://repilria.tistory.com/243
 
+## 정렬하기
+- STL library : algorithm 을 사용하자.
+- 오름차순으로 정렬하는 방법
+```cpp
+int N;
+int arr[N];
+cin >> N;
+int arr[N];
+sort(arr, arr+N);
+```
+- 내림차순으로 정렬을 하고 싶다, 또는 특정 기준에 의해서 정렬을 하고 싶다면
+- 1.  cmp 함수를 넣는다 (반환값이 true/false 인 function을 넣어주면된다)
+```cpp 
+bool myFunc(int a, int b){
+    return a > b;
+}
+///...main() 
+sort(arr, arr+N, myfunc);
+```
+- 2. 또다른 방법 : STL 을 적극적으로 활용하면
+```cpp
+#include <functional>
+sort(arr, arr+N, greater<int>());
+```
 
 ***
 알고리즘은 기본이다. 알고리즘은 생활이다. 
