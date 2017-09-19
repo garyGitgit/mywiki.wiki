@@ -11,7 +11,7 @@ The only difference is that std::endl flushes the output buffer, and '\n' doesn'
 - 설명 참고 : https://github.com/garyGitgit/mywiki/wiki/_new
 
 ## vector 의 loop : 벡터를 for loop 처럼 사용하고 싶을 때.
-iterator 를 사용하는 것이 코드의 유연성을 높여준다. 
+iterator 를 사용하는 것이 코드의 유연성을 높여준다. (array 의 for 문처럼 사용해도 사실 상관없다)
 ```cpp
 #include <iostream>
 #include <vector>
@@ -55,17 +55,101 @@ void catchMaxflies(vector<vector<int> > &matrix, int M){ }
 ```cpp
 vector<bool> myVector(N ,false);
 ```
-## string 뒤에 char 추가하는 법
+## string 
+### string 뒤에 char 추가하는 법
 ```cpp
 str.push_back((char)something);
 //또는
 str += (char)something;
 ```
+### string capacity 와 max_size
+- capacity : 메모리를 재할당할 필요없이 사용할 수 있는 문자열의 길이. 문자열이 증가했을 때, capacity 보다 더 크면, 메모리를 재할당해준다. 
+- max_size : 최대로 만들 수 있는 문자열의 길이
+```cpp
+string str = "hello world";
+str.capacity();
+str.max_size();
+```
+### string 의 특정 위치에 있는 char 가져오기
+- string.at() 또는 string[index] 로 쓴다
+```cpp
+string str = "hello world";
+str.at(1); // e
+str[1]; // e
+```
+
+### string 안에 있는 단어 검색
+- `string.find("word")` 를 사용한다. 단어가 등장하는 첫 번째 위치(**string 의 index**)를 반환한다.
+- `string::npos` 라는 것이 있는데, 탐색에 실패했을 경우 반환을 한다.
+```cpp
+string sentence = "Hello this is gary noh. Nice to meet you, gary";
+if(sentence.find("gary") != string::npos){
+  //do something
+}
+```
+
+### string 의 복사 
+- c++ 에서 = 연산자는 복사를 하는 기능을 가지고 있다. 단순히 주소값만 복사하는게 아니다. 이것을 `deep copy`라고 부른다. 
+```cpp
+string A = "A";
+string B = A;
+cout << "A : " << A << "B : " << B << "\n";
+B = "B";
+//A 값은 바뀌지 않은 것을 볼 수 있다
+cout << "A : " << A << "B : " << B << "\n";
+```
+
+### string 의 비교
+- 연산자 비교 (==, >, < ...)
+- `string1.compare(string2)` 사용 : string1 이 사전상으로 앞이면 음수, 사전상으로 뒤면 양수
+```cpp
+string k1 = "kkk";
+string k2 = "kk";
+cout << k1.compare(k2) << "\n";
+//1을 출력한다 
+```
+- 혹시 소팅도 가능할까? 
+```cpp
+vector<string> v {"a", "c", "z", "e", "d", "g", "w", "l"};
+sort(v.begin(), v.end()); //begin, end 로 하는 게 포인트 : array 는 sort(array, array+N); 으로 해야함 
+for(int i = 0 ; i < (int)v.size(); i++){
+  cout << v[i] << " ";
+}
+cout << "\n";
+```
+
+### string 의 대체 (replace)
+- `string.replace(position, thisword.length, replaceword)` : 교체할 단어의 위치와 단어의 길이, 그리고 교체할 단어를 파라미터로 넘긴다 
+```cpp
+string sentence = "Hello this is gary noh. Nice to meet you, gary";
+    string findword = "gary";
+    int findword_len = (int)findword.length();
+    string replaceword = "GARY";
+    size_t pos = 0;
+    while( (pos = sentence.find(findword)) != string::npos) {
+        sentence.replace(pos, findword_len, replaceword);
+        pos += replaceword_len;
+    }
+    cout << sentence << "\n";
+```
+- 만약에 함수를 구성했을 때 파라미터를 `string str` 으로 선언했으면, `immutable replace` 라 하고, `string &str` 으로 선언했으면, `mutable replace` 라 부른다.  
+💡 `mutable` : 변경 가능 객체
+- std::string 은 mutable 이다.
+💡 `immutable` : 변경 불가능 객체 
+c++ 에서 string 은 immutable 이고, Java 에서는 mutable 이다.
+- 참고 : string 을 선언하는 다른 방법이 있다. char *str = `"hello world";` 인데 c++ 은 literal("hello word")를 char*(str)로 변환하는 것을 허용하지 않는다 한다. 그렇기 때문에 `const char *str = "hello word"` 로 선언을 해야한다. 
+
+- 참고자료 mutable vs immutable : http://ledgku.tistory.com/54 
+- 참고자료 c++ string 에 대해서 : http://makerj.tistory.com/127
+
+### string 의 형 변환 
+- c++ 11에서는 정수에서 문자열로 형변환을 할 때 `std::to_string` 이라는 함수를 쓸 수 있고, 문자열을 문자열을 정수로 변환할 때는 `stoi()`를 사용한다. c++11 을 지원하지 않으면 어쩔 수 없이 직접 짜야한다
 
 ## cout 으로 formatting (반올림) 하기
 ```cpp
 cout.precision(2); //소수 셋째자리에서 반올림 (두번째 자리까지만 출력) 
 ```
+
 - 참고 : http://repilria.tistory.com/243
 
 ## 정렬하기
@@ -87,11 +171,104 @@ bool myFunc(int a, int b){
 ///...main() 
 sort(arr, arr+N, myfunc);
 ```
-- 2. 또다른 방법 : STL 을 적극적으로 활용하면
+- 2. **또다른 방법 : STL 을 적극적으로 활용하면**
 ```cpp
 #include <functional>
 sort(arr, arr+N, greater<int>());
+sort(arr, arr+N, less<int>());
+```
+- 참고 : plus, minus 라는게 있는데 더해주고 빼주는 것 같다. 기본적으로 int 에 쓸 수 있는데, `plus` 의 경우 string 에도 적용할 수 있다.
+```cpp
+cout << plus<string>()("a", "c") << "\n"; // ac 가 출력 
+cout << minus<int>()(1, 1) << "\n"; //string 은 에러를 유발하고, int 는 0이 출력된다. 
 ```
 
+## 자료구조 map
+- map 은 pair 를 동반한다
+- map 은 중복 key 를 가지지 않는다
+- set 은 key 하나만 저장하지만, map 은 key, value를 저장한다
+- map 은 기본적으로 정렬이 되어있다. (key 를 기준으로)
+
+### map 의 정렬은?
+- 예를 들어, 문장에서 단어의 빈도 수에 따라서 출력을 하고 싶을 때, value 에 따라서 정렬을 하고 같은 value에 대해서는 key를 기준으로 정렬을 해야한다. 이 부분을 어떻게 해결할 것인가? (NHN 문제) 
+- vector 를 써서 해결을 해야하나? **나의 최선은 vector 에 pair<string, int>** 로 저장을 하고 그것을 새로 정의한 비교 함수로 소팅을 했다.
+```cpp 
+//
+//  main.cpp
+//  0919nhn_mo2-4
+//
+//  Created by GaryNoh on 2017. 9. 19..
+//  Copyright © 2017년 Macbook. All rights reserved.
+//
+
+#include<string>
+#include<iostream>
+#include<vector>
+#include<map>
+#include<algorithm>
+using namespace std;
+
+map<string, int> hashmap;
+void toLowerCase(string &str){
+    int len = (int)str.length();
+    for(int i = 0 ; i < len; i++){
+        //소문자로 바꾼다
+        if(str[i] >= 'A' && str[i] <= 'Z') str[i]+=32;
+    }
+}
+
+void parse(string &str, vector<string> &words){
+    int len = (int)str.length();
+    string word = "";
+    for(int i = 0 ; i < len ; i++){
+        if(str[i] >= 'a' && str[i] <= 'z') word += str[i];
+        else{
+            if(word!=""){
+                //못찾음
+                if(hashmap.find(word) == hashmap.end()) hashmap.insert(pair<string, int> (word, 1));
+                else hashmap[word]++;
+                word = "";
+            }
+        }
+    }
+    //마지막 단어 처리해주기
+    if(word != ""){
+        if(hashmap.find(word) == hashmap.end()) hashmap.insert(pair<string, int> (word, 1));
+        else hashmap[word]++;
+    }
+}
+
+void readAllLines(vector<string> &words)
+{
+    words.clear();
+    string line;
+    while (getline(cin, line))
+    {
+        toLowerCase(line);
+        parse(line, words);
+    }
+}
+
+auto cmp = [](std::pair<string,int> const & a, std::pair<string,int> const & b)
+{
+    return a.second != b.second?  a.second > b.second : a.first < b.first;
+};
+
+
+int main(int argc, const char * argv[]) {
+    vector<string> words;
+    readAllLines(words);
+    vector<pair<string, int> > v;
+    
+    
+    for(map<string, int>::iterator it = hashmap.begin(); it != hashmap.end(); ++it){
+        v.push_back(*it);
+    }
+    sort(v.begin(), v.end(), cmp);
+    for(int i = 0; i < (int)v.size(); i++){
+        cout << v[i].first << " " << v[i].second << "\n";
+    }
+}
+```
 ***
 알고리즘은 기본이다. 알고리즘은 생활이다. 
