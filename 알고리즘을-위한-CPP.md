@@ -57,7 +57,9 @@ vector<bool> myVector(N ,false);
 ```
 ## string 뒤에 char 추가하는 법
 ```cpp
-str.push_back(str[i]);
+str.push_back((char)something);
+//또는
+str += (char)something;
 ```
 
 ## cout 으로 formatting (반올림) 하기
