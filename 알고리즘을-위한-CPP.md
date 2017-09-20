@@ -62,6 +62,7 @@ str.push_back((char)something);
 //또는
 str += (char)something;
 ```
+⚠️ 주의 : char array 를 만들고 그 뒤에 append(char array) 하면 된다했는데, 이건 잘 안 먹혔다. 
 ### string capacity 와 max_size
 - capacity : 메모리를 재할당할 필요없이 사용할 수 있는 문자열의 길이. 문자열이 증가했을 때, capacity 보다 더 크면, 메모리를 재할당해준다. 
 - max_size : 최대로 만들 수 있는 문자열의 길이
@@ -143,7 +144,18 @@ c++ 에서 string 은 immutable 이고, Java 에서는 mutable 이다.
 - 참고자료 c++ string 에 대해서 : http://makerj.tistory.com/127
 
 ### string 의 형 변환 
-- c++ 11에서는 정수에서 문자열로 형변환을 할 때 `std::to_string` 이라는 함수를 쓸 수 있고, 문자열을 문자열을 정수로 변환할 때는 `stoi()`를 사용한다. c++11 을 지원하지 않으면 어쩔 수 없이 직접 짜야한다
+- c++ 11에서는 정수에서 문자열로 형변환을 할 때 `std::to_string` 이라는 함수를 쓸 수 있고, 문자열을 문자열을 정수로 변환할 때는 `stoi()`를 사용한다. c++11 을 지원하지 않으면 어쩔 수 없이 직접 짜야한다.
+```cpp
+#include <sstream>
+int main(){
+  int num = 12345;
+  string num_str;
+  sstream ss;
+  ss << num;
+  num_str = ss.str();
+  return 0;
+}
+```
 
 ## cout 으로 formatting (반올림) 하기
 ```cpp
@@ -270,5 +282,25 @@ int main(int argc, const char * argv[]) {
     }
 }
 ```
+
+### make_pair()
+- make_pair 는 pair 를 생성해주는 함수이다. 
+
+## set 
+- set 은 중복되지 않는 key 값 하나를 가지고 이미 정렬되어있는 상태로 저장이 된다.
+
+## 숫자 거꾸로 저장하기
+- 루프 돌 때마다 `new_num` 에 10 씩 곱하고 `N` / 10 의 나머지를 곱해준다
+```cpp
+int myreverse(int N){
+    int new_num = 0;
+    while(N > 0){
+        new_num = new_num*10 + (N%10);
+        N /= 10;
+    }
+    return new_num;
+}
+```
+
 ***
 알고리즘은 기본이다. 알고리즘은 생활이다. 
