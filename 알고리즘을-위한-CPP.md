@@ -302,5 +302,10 @@ int myreverse(int N){
 }
 ```
 
+## Array 를 동적으로 할당
+```cpp
+char *matrix = new char*[N]();
+```
+
 ***
 알고리즘은 기본이다. 알고리즘은 생활이다. 
