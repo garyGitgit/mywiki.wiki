@@ -83,7 +83,7 @@ myvector.insert(it + 5, new_arr, new_arr+4);
 ```
 
 ### vector의 delete
-- erase(시작 iterator, 끝 iterator) 함수를 쓴다
+- `erase(시작 iterator, 끝 iterator)` 함수를 쓴다
 ```cpp
 myvector.erase(it, it+5);
 ```
