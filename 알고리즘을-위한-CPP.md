@@ -10,7 +10,9 @@ The only difference is that std::endl flushes the output buffer, and '\n' doesn'
 ```
 - 설명 참고 : https://github.com/garyGitgit/mywiki/wiki/_new
 
-## vector 의 loop : 벡터를 for loop 처럼 사용하고 싶을 때.
+## vector
+
+### vector 의 loop : 벡터를 for loop 처럼 사용하고 싶을 때.
 iterator 를 사용하는 것이 코드의 유연성을 높여준다. (array 의 for 문처럼 사용해도 사실 상관없다)
 ```cpp
 #include <iostream>
@@ -37,7 +39,7 @@ int index = iterator - myvector.begin();
 - 코드 스타일 참고 : https://stackoverflow.com/questions/12702561/iterate-through-a-c-vector-using-a-for-loop
 - 벡터 인덱스 참고 : http://www.cplusplus.com/forum/general/71342/ 
 
-## vector 로 2D 배열
+### vector 로 2D 배열
 ```cpp
 vector< vector<int> > matrix(N+1,vector<int>(N+1));
 ```
@@ -55,6 +57,38 @@ void catchMaxflies(vector<vector<int> > &matrix, int M){ }
 ```cpp
 vector<bool> myVector(N ,false);
 ```
+
+### vector의 insert
+- [이 문제](https://www.swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14zIwqAHwCFAYD#)를 풀면서 vector 의 insert, delete, append 에 대해서 배우게 됐다
+- vector의 insert
+  - iterator 를 잘 이용할 줄 알아야한다. index 로 접근하는게 아니라 일단 iterator 로 접근
+  - vector 의 첫 번째 자리를 업데이트하면 iterator 도 다시 할당받아야한다
+```cpp
+vector<int>::iterator it = myvector.begin();
+myvector.insert (it,2,300);
+// "it" no longer valid, get a new one:
+it = myvector.begin();
+```
+💡 시간복잡도 : insert 된 자리에서 업데이트(copy / move)되는 element의 갯수 + insert 되는 element 의 갯수
+참고자료 : http://www.cplusplus.com/reference/vector/vector/insert/ 
+- vector 안에 다른 vector 를 한 번에 insert 할 수 있다
+```cpp
+vector<int> new_vector {0, 0, 0, 0};
+myvector.insert(it + 5, new_vector.begin(), new_vector.end());
+```
+- vector 안에 array 를 한 번에 insert 할 수 있다
+```cpp
+int new_arr[4] {0, 0, 0, 0};
+myvector.insert(it + 5, new_arr, new_arr+4);
+```
+
+### vector의 delete
+- erase(시작 iterator, 끝 iterator) 함수를 쓴다
+```cpp
+myvector.erase(it, it+5);
+```
+💡 시간복잡도 : delete 되는 element 갯수 + delete 한 후 업데이트 되는 element들의 갯수
+
 ## string 
 ### string 뒤에 char 추가하는 법
 ```cpp
