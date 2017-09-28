@@ -341,5 +341,28 @@ int myreverse(int N){
 char *matrix = new char*[N]();
 ```
 
+## #include<algorithm> find 
+- vector 에서 원하는 값을 찾고 싶을 때 find 를 쓰면 된다 
+- [이 문제](https://www.swexpertacademy.com/main/code/contestProblem/contestProblemDetail.do?contestProbId=AV6C3DA6AAoDFAU4&categoryId=AV6C3DA6AAoDFAU4&categoryType=CODE)를 통해서 find 에 대해서 공부할 수 있었다. Java 에서는 `contains` 라는 함수가 있다면, cpp 에서는 `find(vector.begin(), vector.end(), "value")` 를 사용해서 원하는 값을 찾을 수 있다.
+- `find` 가 반환하는 값은 iterator 를 반환한다. 이 iterator 는 포인터 타입으로 (1) 값을 출력할 수 있고, (2) 값을 제거할 수 있고, (3) 인덱스를 찾을 수 있다.
+- 값을 출력하기
+```cpp
+vector<int>::iterator it;
+int find_value = 0;
+vector<int> v;
+//...
+it = find(v.begin(), v.end(), find_value);
+//출력/////////////////
+cout << *it << "\n";
+```
+- 값을 제거하기
+```cpp
+v.erase(it);
+```
+- 인덱스를 출력하기
+```cpp
+cout << it - v.begin() << "\n";
+```
+
 ***
 알고리즘은 기본이다. 알고리즘은 생활이다. 
