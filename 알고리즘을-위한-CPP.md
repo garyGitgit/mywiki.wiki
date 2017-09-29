@@ -364,5 +364,8 @@ v.erase(it);
 cout << it - v.begin() << "\n";
 ```
 
+## 자료형의 중요성
+[이 문제](https://www.swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5LrsUaDxcDFAXc&categoryId=AV5LrsUaDxcDFAXc&categoryType=CODE)를 풀면서 자료형의 중요성에 대해서 생각해본다!
+
 ***
 알고리즘은 기본이다. 알고리즘은 생활이다. 
