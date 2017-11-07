@@ -18,9 +18,10 @@ std::cout << (int)a << std::endl;
 
 - 어떤 상황에서 어떤 데이터 타입을 쓸까 고민이 될 때... (맨날 int, double 만 쓰잖아. 왜 그럴까.)
 1. counting 을 하는 상황일 떄는 unsigned 를 사용할 것 : count 를 하는데 음수 값이 나오는 것을 방지하기 위함. 
-2. 정수형 산술연산을 할 때, short 은 사용하지 말 것. short 이 담을 수 있는 수 보다 큰 값이 들어왔을 때 큰 음수 값이 발생하게 되면서 많은 버그들을 불러 올 수 있다. char 가 비슷한 이유에서 사용하지 말 것.
+2. 정수형 산술연산을 할 때, short 은 사용하지 말 것. short 이 담을 수 있는 수 보다 큰 값이 들어왔을 때 큰 음수 값이 발생하게 되면서 많은 버그들을 불러 올 수 있다. char 도 비슷한 이유에서 사용하지 말 것.
 3. 일반적인 32 bit 컴퓨터에서 int 와 long 은 같은 32 bit 를 가지고, 64bit 컴퓨터에서는 int 는 32 bit, long 은 64 bit를 사용한다. 이 때, 어느 데이터 타입을 쓸까 고민한다면, long 이 int 보다 연산비용이 더 많이 든다. 
 4. float 와 double 둘 중에 무엇을 쓸까 고민을 한다면, double 을 쓰는 것이 옳다. float 은 single precision 이고, double 은 double precision 인데, double precision 연산이 더 빠르다. 
+https://stackoverflow.com/questions/801117/whats-the-difference-between-a-single-precision-and-double-precision-floating-p 
 
 - 가끔 정수에 붙어있는 L, U, l, u 는 각각 long 과 unsigned 로 강제로 정의하기 위해서 사용이 된다. ex) 1L, 20UL
 - 실수는 기본이 double 인데, f, F 를 통해서 float 로 지정해줄 수 있고, e, E 를 통해서 소수점 아래 자리를 정의할 수 있다.
@@ -37,6 +38,10 @@ std::cout << "hello" << L"world" << std::endl;
 ```
 근데 나는 출력은 잘 되는데, L"world" 가 world 를 출력하지 않고, 그 주소를 출력하는 것 같다. 0x100000f90. <br>
 이유를 알았다. [여기](https://stackoverflow.com/questions/2493785/how-i-can-print-the-wchar-t-values-to-console) 에 따르면, cout 이 아니라 wcout 을 사용해야한다고 한다. 그렇게 바꾸니까 올바른 값이 출력되었다. 하지만 그래도 다른 타입을 이어붙여서 출력하는 것은 좋은 습관은 아니다. 작동하는게 내 작업환경에서만 작동하는 것일 수 있기 때문에. 
+
+```
+미션 : wchar_t 에 대한 string 을 하나 만들고, wcout 으로 출력하기 (warning : C++11 이 string to wchar_t 로의 변환을 지원하지 않는다)
+```
 
 ## 변수
 - 변수 값의 초기화 <br/>
