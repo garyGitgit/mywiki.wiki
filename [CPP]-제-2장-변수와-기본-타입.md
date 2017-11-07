@@ -51,7 +51,7 @@ std::cout << "hello" << L"world" << std::endl;
 ```cpp
 int num (10);
 ```
-바로 생성자를 호출하여 생성한 객체에 값을 넣는다
+바로 생성자를 호출하여 생성한 객체에 값을 넣는다 <br/>
 2. copy-initialization : 생성자의 복사본을 갖는다?(copy)
 ```cpp
 int num = 10;
