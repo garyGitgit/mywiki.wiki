@@ -47,11 +47,10 @@ std::cout << "hello" << L"world" << std::endl;
 - 변수 값의 초기화 <br/>
 ⚠️ C++ 에서 초기화와 대입을 헷갈리면 안된다. 초기화도 = 연산자를 쓰고, 대입도 = 연산자를 쓰는데 뭐가 다르다는거야? 라고 하지만, 엄연히 다른 연산자라고 한다. <br/>
 13장에서 다룰 내용인데 미리 다뤄본다 (이렇게 구분을 해놓은 이유가 있겠지. 클래스의 객체를 초기화할 때 약간 다른 의미를 가질 수 있다. 이 차이는 low level optimization 단계에서 필요하다. 
-1. direct-initialization : 바로 생성자를 invoke 를 한다
+1. direct-initialization : 바로 생성자를 invoke 를 한다. 바로 생성자를 호출하여 생성한 객체에 값을 넣는다.
 ```cpp
 int num (10);
 ```
-바로 생성자를 호출하여 생성한 객체에 값을 넣는다 <br/>
 2. copy-initialization : 생성자의 복사본을 갖는다?(copy)
 ```cpp
 int num = 10;
