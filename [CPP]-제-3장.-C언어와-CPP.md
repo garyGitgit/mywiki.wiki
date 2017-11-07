@@ -53,11 +53,11 @@ int myfunc(int a, int b){
 ```
 * 초깃값을 설정한 함수의 경우, 함수 오버로딩 문제를 고려해야한다. 예를 들어, 
 ```cpp
-int myfunc(int a = 1);
-int myfunc(void);
+int myfunc(int a = 1);(🚫)
+int myfunc(void);(🚫)
 
 int main(){
-  myfunc();
+  myfunc();(🚫)
   return 0;
 }
 ```
