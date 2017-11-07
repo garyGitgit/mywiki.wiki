@@ -13,6 +13,7 @@ std::cout << (int)a << endl;
 unsigned char a = -1;
 std::cout << (int)a << std::endl;
 ```
+> unsigned short(2byte) 로 선언했을 때, 65535 값이 나온다
 > char 타입 : 8bit / short 타입 : 16bit / int 타입 : 16bit / long 타입 : 16bit
 
 - 어떤 상황에서 어떤 데이터 타입을 쓸까 고민이 될 때... (맨날 int, double 만 쓰잖아. 왜 그럴까.)
