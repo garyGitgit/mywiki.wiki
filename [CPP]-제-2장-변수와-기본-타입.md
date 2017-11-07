@@ -1,6 +1,6 @@
 ## 내장 primitive 타입
 - char : 1 byte 의 문자 
-- wchar_t : 일본어, 중국어, 한국어 등 char의 1 byte 로 처리할 수 없는 문자. 2 bytes(extended character sets)
+- ~~wchar_t : 일본어, 중국어, 한국어 등 char의 1 byte 로 처리할 수 없는 문자. 2 bytes(extended character sets)~~
 
 - C++ 컴파일러에서는 unsigned 타입에 대해서는 범위를 넘어서는 값이 들어오면 (예를 들어 unsigned int 의 경우 0 ~ 255), modulo 연산을 통해서 나머지를 반환한다.
 예를 들어 
